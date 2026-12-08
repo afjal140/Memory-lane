@@ -1,0 +1,141 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Memory Lane | Our Beautiful Memories</title>
+<style>
+:root{--bg:#f6f1e9;--paper:#fffdf9;--ink:#29251f;--muted:#81796e;--accent:#9b7057;--line:#e8ded2}
+*{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--ink);font-family:Georgia,serif}button,input,textarea{font:inherit}button{cursor:pointer}
+header{padding:20px 5vw;background:#fbf8f2;border-bottom:1px solid var(--line);display:flex;justify-content:space-between;align-items:center;gap:18px;flex-wrap:wrap}
+.brand{font-size:25px}.brand small{display:block;font:10px Arial;letter-spacing:3px;color:var(--muted);margin-top:5px}
+nav{display:flex;gap:7px;flex-wrap:wrap}nav button,.btn{border:0;border-radius:22px;padding:10px 15px;background:#eee5db;color:#554538;font:13px Arial}nav button.active,.primary{background:#29251f!important;color:white!important}
+main{max-width:1100px;margin:auto;padding:28px 20px 60px}.hero{padding:42px;border-radius:23px;background:linear-gradient(115deg,#e8d7c7,#f5ede3 65%,#e7d8cb)}.hero h1{font-size:clamp(36px,5vw,58px);font-weight:normal;margin:8px 0}.hero p{font:15px/1.7 Arial;color:#66594e;max-width:590px}.eyebrow{font:11px Arial;letter-spacing:2px;color:#8c654e;text-transform:uppercase}
+.head{display:flex;justify-content:space-between;align-items:end;gap:12px;margin:32px 0 16px;flex-wrap:wrap}.head h2{font-size:28px;font-weight:normal;margin:0}.muted{font:13px Arial;color:var(--muted);margin-top:5px}
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(215px,1fr));gap:17px}.card{background:var(--paper);border:1px solid var(--line);border-radius:16px;overflow:hidden}.card img{width:100%;height:205px;object-fit:cover;display:block;background:#eee5db}.body{padding:15px}.body h3{font-size:20px;font-weight:normal;margin:0 0 8px}.body p{font:13px/1.6 Arial;color:#766d63;margin:0;white-space:pre-wrap}.actions{display:flex;gap:7px;margin-top:13px}.actions button{border:1px solid var(--line);background:#fffaf4;padding:7px 11px;border-radius:20px;font:12px Arial;color:#655346}
+.album-cover{height:160px;display:grid;place-items:center;background:linear-gradient(135deg,#dfcbbb,#f5e9dc);font-size:48px}.album-photos{display:grid;grid-template-columns:repeat(3,1fr);gap:5px;margin-top:12px}.album-photos img{height:75px;border-radius:6px}
+.empty{padding:28px;border:1px dashed #cdbdae;border-radius:15px;text-align:center;color:var(--muted);font:14px Arial;background:#ffffff80}
+.hidden{display:none!important}.modal{position:fixed;inset:0;background:#211b16aa;display:grid;place-items:center;padding:15px;z-index:5}.dialog{background:var(--paper);padding:23px;border-radius:18px;width:min(510px,100%);max-height:90vh;overflow:auto}.dialog h2{font-weight:normal;margin:0 0 15px}.field{margin:12px 0}.field label{display:block;font:12px Arial;color:var(--muted);margin-bottom:6px}.field input,.field textarea{width:100%;padding:11px;border:1px solid var(--line);border-radius:9px;background:white}.field textarea{min-height:100px;resize:vertical}.foot{display:flex;justify-content:flex-end;gap:8px;margin-top:18px}.note{font:12px/1.6 Arial;color:var(--muted);margin:25px 0 12px}.toolbar{display:flex;gap:8px;flex-wrap:wrap}footer{text-align:center;padding:22px;color:var(--muted);font:12px Arial;border-top:1px solid var(--line)}
+.profile-view{position:fixed;inset:0;background:#f6f1e9;z-index:8;overflow:auto;display:flex;flex-direction:column}
+.profile-top{display:flex;justify-content:space-between;align-items:center;padding:18px 5vw;border-bottom:1px solid var(--line);background:#fbf8f2}
+.profile-close{border:0;border-radius:22px;padding:10px 16px;background:#29251f;color:#fff}
+.profile-content{width:min(760px,100%);margin:35px auto;padding:0 20px 50px;text-align:center}
+.profile-photo{width:min(340px,78vw);height:min(340px,78vw);object-fit:cover;border-radius:18px;background:#e8ded2;box-shadow:0 12px 35px #55402a18}
+.profile-name{font-size:clamp(28px,5vw,42px);font-weight:normal;margin:22px 0 12px}
+.profile-bio{font:16px/1.8 Arial,sans-serif;color:#6f665d;white-space:pre-wrap;max-width:620px;margin:0 auto}
+.friend-card,.detail-card{cursor:pointer;transition:transform .18s,box-shadow .18s}.friend-card:hover,.detail-card:hover{transform:translateY(-3px);box-shadow:0 12px 28px #55402a18}
+.detail-view{position:fixed;inset:0;background:#f6f1e9;z-index:8;overflow:auto;display:flex;flex-direction:column}.detail-content{width:min(1000px,100%);margin:30px auto;padding:0 20px 55px}.detail-hero{width:100%;max-height:520px;object-fit:contain;background:#e8ded2;border-radius:16px}.detail-title{text-align:center;font-size:clamp(28px,5vw,42px);font-weight:normal;margin:22px 0 10px}.detail-meta{text-align:center;font:14px Arial;color:#897b6c;margin-bottom:18px}.detail-description{font:16px/1.8 Arial;color:#6f665d;white-space:pre-wrap;text-align:center;max-width:760px;margin:0 auto 25px}.detail-gallery{display:grid;grid-template-columns:repeat(auto-fill,minmax(220px,1fr));gap:12px}.detail-gallery img{width:100%;height:250px;object-fit:cover;border-radius:12px;background:#e8ded2}.detail-actions{display:flex;justify-content:center;gap:8px;margin:20px 0;flex-wrap:wrap}
+@media(max-width:600px){header{align-items:flex-start;flex-direction:column}.hero{padding:28px 22px}main{padding:20px 14px 45px}}
+</style></head>
+<body>
+<header><div class="brand">Memory Lane <small>OUR BEAUTIFUL MEMORIES</small></div><nav><button class="active" data-page="home">Home</button><button data-page="friends">Friends</button><button data-page="albums">Group Albums</button><button data-page="moments">Memories</button></nav></header>
+<main>
+<section id="home" class="page"><div class="hero"><div class="eyebrow">A little place for a lifetime of memories</div><h1>Some moments<br>stay forever.</h1><p>Friends, old photographs and unforgettable stories — keep every beautiful moment together in one place.</p><button class="btn primary" onclick="showPage('moments');openForm('moment')">＋ Add a memory</button></div>
+<div class="head"><div><h2>Our little memory corner</h2><div class="muted">People and moments that matter.</div></div></div><div class="grid" id="stats"></div>
+<div class="head"><div><h2>Recently added</h2><div class="muted">A glimpse of your saved memories.</div></div></div><div class="grid" id="recent"></div></section>
+<section id="friends" class="page hidden"><div class="head"><div><h2>Our Friends</h2><div class="muted">A profile photo, name and a little bio for every friend.</div></div><button class="btn primary owner-only" onclick="openForm('friend')">＋ Add friend</button></div><div id="friendsGrid" class="grid"></div></section>
+<section id="albums" class="page hidden"><div class="head"><div><h2>Group Photo Albums</h2><div class="muted">Keep all your group photographs together.</div></div><button class="btn primary owner-only" onclick="openForm('album')">＋ Create album</button></div><div id="albumsGrid" class="grid"></div></section>
+<section id="moments" class="page hidden"><div class="head"><div><h2>Our Memories</h2><div class="muted">Save a photograph, date and the story behind it.</div></div><button class="btn primary owner-only" onclick="openForm('moment')">＋ Add memory</button></div><div id="momentsGrid" class="grid"></div></section>
+<div class="note">This starter version saves photos and details in this browser on this device. Download a backup regularly. It is not yet a live website shared across phones.</div>
+<div class="toolbar"><button class="btn" onclick="backup()">↓ Download backup</button><label class="btn" for="restore">↑ Restore backup</label><input id="restore" class="hidden" type="file" accept="application/json" onchange="restore(event)"><button class="btn" id="adminBtn" onclick="toggleAdmin()">Owner mode: OFF</button></div>
+</main><footer>Made with care · Memory Lane</footer>
+<section id="profileView" class="profile-view hidden" aria-modal="true" role="dialog">
+<div class="profile-top"><div class="brand">Memory Lane <small>FRIEND PROFILE</small></div><button class="profile-close" onclick="closeFriend()">✕ Close</button></div>
+<div class="profile-content"><img id="profileViewPhoto" class="profile-photo" alt="Friend profile photo"><h1 id="profileViewName" class="profile-name"></h1><p id="profileViewBio" class="profile-bio"></p></div>
+</section>
+<section id="detailView" class="detail-view hidden" aria-modal="true" role="dialog"><div class="profile-top"><div class="brand">Memory Lane <small id="detailKicker">MEMORY DETAILS</small></div><button class="profile-close" onclick="closeDetail()">✕ Close</button></div><div class="detail-content"><img id="detailHero" class="detail-hero" alt="Memory photograph"><h1 id="detailTitle" class="detail-title"></h1><div id="detailMeta" class="detail-meta"></div><p id="detailDescription" class="detail-description"></p><div id="detailGallery" class="detail-gallery"></div><div id="detailActions" class="detail-actions"></div></div></section>
+<div id="modal" class="modal hidden" onclick="if(event.target===this)closeForm()"><div class="dialog"><h2 id="formTitle"></h2><div id="fields"></div><div class="foot"><button class="btn" onclick="closeForm()">Cancel</button><button class="btn primary" onclick="save()">Save</button></div></div></div>
+<script>
+const KEY='memoryLaneFinalV2';let db={friends:[],albums:[],moments:[]},kind='',editId=null,owner=false;
+function load(){try{db={...db,...JSON.parse(localStorage.getItem(KEY)||'{}')}}catch(e){}draw()}
+function store(){try{localStorage.setItem(KEY,JSON.stringify(db));draw()}catch(e){alert('Browser storage is full. Please use smaller photos or download a backup and remove some old images.')}}
+function esc(s=''){return String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]))}
+function showPage(id){document.querySelectorAll('.page').forEach(p=>p.classList.add('hidden'));document.getElementById(id).classList.remove('hidden');document.querySelectorAll('nav button').forEach(b=>b.classList.toggle('active',b.dataset.page===id))}
+document.querySelectorAll('nav button').forEach(b=>b.onclick=()=>showPage(b.dataset.page));
+function card(x,type){let title=type==='moment'?x.title:x.name,desc=type==='friend'?x.bio:type==='moment'?x.story:x.description;let click=type==='friend'?`onclick="showFriend('${x.id}')"`:type==='album'?`onclick="showAlbum('${x.id}')"`:`onclick="showMoment('${x.id}')"`;return `<article class="card ${type==='friend'?'friend-card':'detail-card'}" ${click}>${x.photo?`<img src="${x.photo}" alt="${esc(title)}">`:type==='album'?'<div class="album-cover">📷</div>':'<div class="album-cover">✦</div>'}<div class="body"><h3>${esc(title)}</h3><p>${esc(desc||'')}</p>${type==='album'?`<p style="margin-top:8px">${(x.photos||[]).length} photo(s)</p>`:''}${owner?`<div class="actions" onclick="event.stopPropagation()"><button onclick="edit('${type}','${x.id}')">Edit</button><button onclick="removeItem('${type}','${x.id}')">Delete</button>${type==='album'?`<button onclick="addPhotos('${x.id}')">Add photos</button>`:''}</div>`:''}${type==='album'&&x.photos?.length?`<div class="album-photos">${x.photos.map(p=>`<img src="${p}" alt="Group photo">`).join('')}</div>`:''}</div></article>`}
+function draw(){document.getElementById('friendsGrid').innerHTML=db.friends.length?db.friends.map(x=>card(x,'friend')).join(''):'<div class="empty">Friend profiles will appear here.</div>';document.getElementById('albumsGrid').innerHTML=db.albums.length?db.albums.map(x=>card(x,'album')).join(''):'<div class="empty">Your group albums will appear here.</div>';document.getElementById('momentsGrid').innerHTML=db.moments.length?db.moments.slice().reverse().map(x=>card(x,'moment')).join(''):'<div class="empty">Your saved memories will appear here.</div>';
+document.getElementById('stats').innerHTML=[['Friends',db.friends.length,'👥'],['Albums',db.albums.length,'📷'],['Memories',db.moments.length,'✦']].map(x=>`<div class="card"><div class="body"><div style="font-size:27px">${x[2]}</div><h3>${x[1]} ${x[0]}</h3></div></div>`).join('');
+let recent=db.moments.slice(-3).reverse();document.getElementById('recent').innerHTML=recent.length?recent.map(x=>card(x,'moment')).join(''):'<div class="empty">Your latest memories will show here.</div>';
+document.querySelectorAll('.owner-only').forEach(b=>b.classList.toggle('hidden',!owner));document.getElementById('adminBtn').textContent='Owner mode: '+(owner?'ON':'OFF')}
+function openForm(type,item=null){if(!owner){alert('Only the owner can add or edit content. Turn on Owner mode first.');return}kind=type;editId=item?.id||null;let fields='',title='';
+if(type==='friend'){title='Friend profile';fields=`<div class="field"><label>Profile photo</label><input id="photo" type="file" accept="image/*"></div><div class="field"><label>Name *</label><input id="name" value="${esc(item?.name||'')}" placeholder="Friend's full name"></div><div class="field"><label>Bio</label><textarea id="bio" placeholder="Write a few lines about this friend...">${esc(item?.bio||'')}</textarea></div>`}
+if(type==='album'){title='Group photo album';fields=`<div class="field"><label>Album name *</label><input id="name" value="${esc(item?.name||'')}" placeholder="e.g. Our favourite day"></div><div class="field"><label>Short description</label><textarea id="description">${esc(item?.description||'')}</textarea></div><div class="field"><label>Choose group photos</label><input id="photos" type="file" accept="image/*" multiple></div>`}
+if(type==='moment'){title='Save a memory';fields=`<div class="field"><label>Memory title *</label><input id="name" value="${esc(item?.title||'')}" placeholder="A day to remember"></div><div class="field"><label>Date</label><input id="date" type="date" value="${esc(item?.date||new Date().toISOString().slice(0,10))}"></div><div class="field"><label>Photo</label><input id="photo" type="file" accept="image/*"></div><div class="field"><label>Your story</label><textarea id="story" placeholder="Write what made this moment special...">${esc(item?.story||'')}</textarea></div>`}
+document.getElementById('formTitle').textContent=title;document.getElementById('fields').innerHTML=fields;document.getElementById('modal').classList.remove('hidden')}
+function closeForm(){document.getElementById('modal').classList.add('hidden')}
+function fileData(f){return new Promise((resolve,reject)=>{if(!f)return resolve(null);let r=new FileReader();r.onload=()=>resolve(r.result);r.onerror=reject;r.readAsDataURL(f)})}
+async function save(){if(!owner)return;let oldArr=kind==='friend'?db.friends:kind==='album'?db.albums:db.moments,old=oldArr.find(x=>x.id===editId)||{},x={...old,id:editId||Date.now().toString()};
+if(kind==='friend'){x.name=document.getElementById('name').value.trim();if(!x.name)return alert("Please enter the friend's name.");x.bio=document.getElementById('bio').value;x.photo=await fileData(document.getElementById('photo').files[0])||old.photo||'';db.friends=upsert(db.friends,x)}
+if(kind==='album'){x.name=document.getElementById('name').value.trim();if(!x.name)return alert('Please enter an album name.');x.description=document.getElementById('description').value;x.photos=old.photos||[];for(let f of document.getElementById('photos').files)x.photos.push(await fileData(f));db.albums=upsert(db.albums,x)}
+if(kind==='moment'){x.title=document.getElementById('name').value.trim();if(!x.title)return alert('Please enter a title.');x.date=document.getElementById('date').value;x.story=document.getElementById('story').value;x.photo=await fileData(document.getElementById('photo').files[0])||old.photo||'';db.moments=upsert(db.moments,x)}
+closeForm();store()}
+function upsert(a,x){let i=a.findIndex(y=>y.id===x.id);if(i<0)a.push(x);else a[i]=x;return a}
+function edit(t,id){let arr=t==='friend'?db.friends:t==='album'?db.albums:db.moments;openForm(t,arr.find(x=>x.id===id))}
+function removeItem(t,id){
+  if(!owner){alert('Turn Owner Mode ON first.');return;}
+  const k=t==='friend'?'friends':t==='album'?'albums':'moments';
+  const item=db[k].find(x=>String(x.id)===String(id));
+  if(!item){alert('This profile could not be found. Refresh the page and try again.');return;}
+  if(!window.confirm('Delete "'+(item.name||item.title||'this item')+'" permanently?'))return;
+  db[k]=db[k].filter(x=>String(x.id)!==String(id));
+  try{
+    localStorage.setItem(KEY,JSON.stringify(db));
+    draw();
+    alert('Deleted successfully.');
+  }catch(e){
+    alert('Could not save this change in browser storage.');
+  }
+}
+function addPhotos(id){if(!owner)return;let i=document.createElement('input');i.type='file';i.accept='image/*';i.multiple=true;i.onchange=async()=>{let a=db.albums.find(x=>x.id===id);for(let f of i.files)a.photos.push(await fileData(f));store()};i.click()}
+function toggleAdmin(){
+  if(owner){owner=false;draw();return;}
+  document.getElementById('formTitle').textContent='Owner login';
+  document.getElementById('fields').innerHTML='<div class="field"><label>Enter owner PIN</label><input id="ownerPin" type="password" inputmode="numeric" placeholder="Enter PIN" autocomplete="off"></div><p class="muted">Demo PIN: 2468</p>';
+  document.querySelector('#modal .foot').innerHTML='<button class="btn" onclick="closeForm()">Cancel</button><button class="btn primary" onclick="loginOwner()">Unlock owner mode</button>';
+  document.getElementById('modal').classList.remove('hidden');
+  setTimeout(()=>document.getElementById('ownerPin')?.focus(),50);
+}
+function loginOwner(){
+  const pin=document.getElementById('ownerPin')?.value||'';
+  if(pin!=='2468'){alert('Incorrect PIN. Please try again.');return;}
+  owner=true;
+  document.querySelector('#modal .foot').innerHTML='<button class="btn" onclick="closeForm()">Cancel</button><button class="btn primary" onclick="save()">Save</button>';
+  closeForm();draw();
+}
+function backup(){let b=new Blob([JSON.stringify(db)],{type:'application/json'}),a=document.createElement('a');a.href=URL.createObjectURL(b);a.download='memory-lane-backup.json';a.click();URL.revokeObjectURL(a.href)}
+function restore(e){let f=e.target.files[0];if(!f)return;let r=new FileReader();r.onload=()=>{try{let x=JSON.parse(r.result);if(!x.friends||!x.albums||!x.moments)throw 0;db=x;store();alert('Backup restored.')}catch(z){alert('Invalid backup file.')}};r.readAsText(f)}
+function showFriend(id){
+  const f=db.friends.find(x=>String(x.id)===String(id));
+  if(!f)return;
+  const photo=document.getElementById('profileViewPhoto');
+  photo.src=f.photo||'';
+  photo.style.display=f.photo?'block':'none';
+  document.getElementById('profileViewName').textContent=f.name||'';
+  document.getElementById('profileViewBio').textContent=f.bio||'';
+  document.getElementById('profileView').classList.remove('hidden');
+}
+function closeFriend(){document.getElementById('profileView').classList.add('hidden')}
+function showAlbum(id){
+ const a=db.albums.find(x=>String(x.id)===String(id));if(!a)return;
+ document.getElementById('detailKicker').textContent='GROUP PHOTO ALBUM';
+ document.getElementById('detailTitle').textContent=a.name||'';
+ document.getElementById('detailMeta').textContent=(a.photos||[]).length+' photos';
+ document.getElementById('detailDescription').textContent=a.description||'';
+ const photos=a.photos||[];const hero=document.getElementById('detailHero');hero.style.display=photos.length?'block':'none';hero.src=photos[0]||'';
+ document.getElementById('detailGallery').innerHTML=photos.slice(1).map(p=>`<img src="${p}" alt="Group photo">`).join('');
+ document.getElementById('detailActions').innerHTML=owner?`<button class="btn" onclick="closeDetail();edit('album','${a.id}')">Edit album</button><button class="btn" onclick="addPhotos('${a.id}')">＋ Add photos</button><button class="btn" onclick="removeItem('album','${a.id}');closeDetail()">Delete album</button>`:'';
+ document.getElementById('detailView').classList.remove('hidden');
+}
+function showMoment(id){
+ const m=db.moments.find(x=>String(x.id)===String(id));if(!m)return;
+ document.getElementById('detailKicker').textContent='A SPECIAL MEMORY';
+ document.getElementById('detailTitle').textContent=m.title||'';
+ document.getElementById('detailMeta').textContent=m.date||'';
+ document.getElementById('detailDescription').textContent=m.story||'';
+ const hero=document.getElementById('detailHero');hero.style.display=m.photo?'block':'none';hero.src=m.photo||'';
+ document.getElementById('detailGallery').innerHTML='';
+ document.getElementById('detailActions').innerHTML=owner?`<button class="btn" onclick="closeDetail();edit('moment','${m.id}')">Edit memory</button><button class="btn" onclick="removeItem('moment','${m.id}');closeDetail()">Delete memory</button>`:'';
+ document.getElementById('detailView').classList.remove('hidden');
+}
+function closeDetail(){document.getElementById('detailView').classList.add('hidden')}
+load();
+</script></body></html>
